@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assessor's Desk · TMMi Level 3 Evidence Sorting · CO5 G13</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--night:#0f2229;--night2:#173540;--paper:#fffaf0;--manila:#f4dca6;--cork:#c99a5e;--ink:#1e2328;--muted:#5e676d;--teal:#0f7c7a;--teal2:#0b5f5d;--gold:#f4b73e;--gold2:#b8862a;--red:#d64541;--line:#e5d9bd;
+  --N:#c0392b;--P:#d9771e;--L:#2367a6;--F:#1d8048;--NR:#6b7280}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1100px 520px at 75% -8%,#2a5a68 0%,transparent 62%),radial-gradient(800px 500px at 0% 100%,#1b3d33 0%,transparent 60%),var(--night);color:var(--ink);font:16px/1.55 Nunito,"Segoe UI",system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+h1,h2,h3,h4,.disp{font-family:Fredoka,Nunito,"Segoe UI",sans-serif;line-height:1.12;margin:0;font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+p{margin:.45em 0}
+.hud{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 16px;background:rgba(9,22,27,.93);backdrop-filter:blur(6px);color:#fff;border-bottom:1px solid #24424c}
+.logo{display:flex;align-items:center;gap:8px;font-family:Fredoka,sans-serif;font-weight:600;font-size:19px;white-space:nowrap}
+.logo svg{width:28px;height:28px}
+.track{flex:1;display:flex;gap:5px;align-items:center;min-width:150px}
+.track i{flex:1;height:9px;border-radius:9px;background:#2a4650;max-width:56px}
+.track i.done{background:var(--gold)}.track i.now{background:#7fd8cf;animation:pulse 1.4s infinite}
+.starsTot{font-family:Fredoka,sans-serif;font-weight:600;color:var(--gold);white-space:nowrap;font-size:17px}
+.hbtn{display:inline-flex;align-items:center;gap:6px;background:#1d3a44;color:#fff;border:1px solid #33555f;border-radius:10px;padding:7px 11px;font-size:14px;font-weight:800;min-height:40px}
+.hbtn:hover{background:#26505c}.hbtn svg{width:18px;height:18px}
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+main:focus{outline:none}
+.panel{background:var(--paper);border-radius:20px;padding:26px 28px;box-shadow:0 18px 44px rgba(0,0,0,.38);position:relative}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:13px;padding:12px 22px;font-weight:800;background:#e8e1d0;min-height:46px}
+.btn.go{background:var(--gold);color:#3a2600;box-shadow:0 5px 0 var(--gold2)}
+.btn.go:hover{filter:brightness(1.05)}.btn.go:active{transform:translateY(3px);box-shadow:0 2px 0 var(--gold2)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.spread{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.chip{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;background:#dcefed;color:var(--teal2);vertical-align:middle}
+.muted{color:var(--muted)}.small{font-size:14px}
+.todo{display:inline;border:1.5px dashed #c4b28a;color:#8a7650;border-radius:6px;padding:0 5px;font-style:italic;font-weight:700;background:rgba(255,255,255,.55)}
+.kicker{font-family:Fredoka,sans-serif;font-weight:600;color:var(--teal);font-size:15px}
+.ttl{font-size:34px;margin:4px 0 10px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:center;background:linear-gradient(155deg,#fff6df 0%,#f4dca6 100%);overflow:hidden}
+.hero h1{font-size:54px;color:#16313a;letter-spacing:-.5px}
+.hero .tag{font-family:Fredoka,sans-serif;font-size:22px;color:var(--teal2);margin:8px 0 14px}
+.hero svg.art{width:100%;height:auto}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.step{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.65);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.step b.n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--night2);color:#fff;display:grid;place-items:center;font-family:Fredoka,sans-serif}
+.draft{font-size:13px;background:#fff;border:1.5px dashed #c4b28a;border-radius:10px;padding:6px 10px;display:inline-block;color:#8a7650;font-weight:700}
+.talk{display:flex;gap:14px;align-items:flex-start;margin:14px 0}
+svg.av{flex:none}
+.bubble{position:relative;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 16px;flex:1}
+.bubble:before{content:"";position:absolute;left:-11px;top:24px;border:9px solid transparent;border-right-color:var(--line);border-left:0}
+.who{font-weight:800;font-size:13px;color:var(--teal2)}
+.scene{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.scene h2{font-size:30px;margin-top:4px}
+.roomtag{display:inline-flex;align-items:center;gap:8px;font-family:Fredoka,sans-serif;color:var(--muted);font-size:15px}
+.trayWrap{margin-top:16px;border-radius:16px;padding:14px;background:#2b4b54;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:14px 14px}
+.trayWrap h3{color:#fff;font-size:18px;margin-bottom:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.trayWrap h3 small{font-family:Nunito,sans-serif;font-weight:700;font-size:13px;color:#b9d3d6}
+.tray{display:flex;gap:14px;flex-wrap:wrap}
+.card{width:262px;background:#fff;border-radius:10px;padding:10px 12px 12px;box-shadow:0 7px 16px rgba(0,0,0,.3);border-top:7px solid var(--kc);cursor:grab;user-select:none;transition:transform .15s,box-shadow .15s;touch-action:manipulation}
+.card:hover{transform:translateY(-3px) rotate(-.6deg)}
+.card.sel{outline:4px solid var(--gold);transform:translateY(-5px) rotate(-1deg)}
+.card.static{cursor:default;width:262px}.card.static:hover{transform:none}
+.kt{display:flex;gap:7px;align-items:center;font-size:12px;font-weight:800;color:var(--kc)}
+.kt svg{width:20px;height:20px;flex:none}.kt .eid{margin-left:auto;background:var(--kc);color:#fff;border-radius:6px;padding:0 7px}
+.card h4{font-size:16px;margin:6px 0 1px}
+.card .src{font-size:12px;color:var(--muted);font-weight:700}
+.card .txt{font-size:14px;margin-top:6px;max-height:10em;overflow:auto;font-family:Georgia,"Times New Roman",serif}
+.card .spk{display:flex;gap:8px;align-items:center;margin-top:6px}
+.emptyTray{color:#cfe3e5;font-weight:700;padding:8px 4px}
+.wall{margin-top:16px;background-color:var(--cork);background-image:radial-gradient(rgba(90,55,20,.35) 1.2px,transparent 1.6px),radial-gradient(rgba(255,230,190,.35) 1px,transparent 1.5px);background-size:11px 11px,17px 17px;border-radius:14px;padding:14px;border:12px solid #8a5a2b;box-shadow:inset 0 0 34px rgba(0,0,0,.28),0 10px 24px rgba(0,0,0,.3)}
+.wall h3{font-size:18px;color:#3b2410;margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:10px}
+.cols.n1{grid-template-columns:1fr!important}
+.goalrow{display:grid;grid-template-columns:repeat(var(--g,4),minmax(0,1fr));gap:10px}
+.goalrow .slot{min-height:120px}
+.slot .pg{font-weight:700;color:#a08866;white-space:nowrap}
+.wall h3 small{font-family:Nunito,sans-serif;font-size:13px;font-weight:800;color:#5a3a1a;margin-left:8px}
+.col h4{background:#fffaf0;border-radius:9px;padding:7px 8px;font-size:14.5px;text-align:center;box-shadow:0 3px 7px rgba(0,0,0,.22)}
+.col h4 .chip{display:block;width:max-content;margin:3px auto 0;font-size:11px}
+.slot{display:block;width:100%;text-align:left;margin-top:8px;background:rgba(255,251,240,.93);border:2px dashed #b48a52;border-radius:11px;padding:7px 8px 9px;min-height:74px;position:relative;font-size:13px;transition:background .15s,box-shadow .15s}
+.slot .gname{font-weight:800;font-size:12.5px;color:#4a3420;display:block}
+.slot.can{cursor:copy;border-color:var(--teal);background:#f0faf8}
+.slot.hot{border-color:var(--gold);background:#fff3cf;box-shadow:0 0 0 4px rgba(244,183,62,.55)}
+.slot.target{border-style:solid;border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,124,122,.25)}
+.slot .rib{position:absolute;right:-6px;top:-10px;background:var(--teal);color:#fff;font-family:Fredoka,sans-serif;font-size:11.5px;padding:1px 8px;border-radius:6px;transform:rotate(4deg)}
+.slot .stampHere{display:flex;justify-content:flex-end;margin-top:6px}
+.pin{display:flex;gap:6px;align-items:center;width:100%;background:#fff;border:0;border-left:5px solid var(--kc);border-radius:8px;padding:4px 8px;margin-top:6px;box-shadow:0 2px 6px rgba(0,0,0,.22);font-size:12px;font-weight:800;text-align:left}
+.pin:before{content:"";width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a80,var(--red) 60%);box-shadow:0 1px 1px rgba(0,0,0,.45);flex:none}
+.pin svg{width:15px;height:15px;color:var(--kc);flex:none}
+.pin .pt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pin.ok{box-shadow:0 0 0 2px var(--F)}.pin.bad{box-shadow:0 0 0 2px var(--N)}
+.pin.ghost{background:rgba(255,255,255,.45);border:2px dashed var(--F);box-shadow:none;cursor:default;color:var(--F)}
+.pin.ghost:before{background:var(--F)}
+.pin .mk{margin-left:auto;font-size:13px}
+.bin{display:flex;gap:12px;align-items:center;width:100%;margin-top:12px;background:#3b2a1a;color:#fff;border-radius:12px;padding:10px 14px;border:2px dashed #a0784c;min-height:64px;text-align:left;flex-wrap:wrap}
+.bin.can{border-color:var(--gold);cursor:copy}.bin.hot{background:#5a3f22;box-shadow:0 0 0 4px rgba(244,183,62,.55)}
+.bin svg.can-ic{width:34px;height:34px;flex:none}
+.bin .pins{display:flex;gap:6px;flex-wrap:wrap;flex:1}.bin .pin{width:auto;color:var(--ink)}.bin .pin.ghost{color:#bff0cf}
+.stampDesk{margin-top:16px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:#4a3322;border-radius:16px;padding:14px 18px;color:#fff;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 2px,transparent 2px 22px)}
+.stampDesk .lbl{flex:1;min-width:220px}
+.stampDesk .lbl b{font-family:Fredoka,sans-serif;font-size:18px;display:block}
+.stampDesk .todo{color:#f4dca6;background:transparent;border-color:#a0784c}
+.stampbar{display:flex;gap:12px;flex-wrap:wrap}
+.stampbtn{width:78px;height:78px;border-radius:50%;border:0;background:radial-gradient(circle at 32% 28%,#7a5236,#2e1d10 75%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 6px 0 #1b1009;font-family:Fredoka,sans-serif;font-size:27px;line-height:1}
+.stampbtn small{font-family:Nunito,sans-serif;font-size:10px;font-weight:800;opacity:.9;margin-top:3px}
+.stampbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #1b1009}
+.stampbtn.on{background:var(--c);box-shadow:0 6px 0 rgba(0,0,0,.45)}
+.stampbtn:disabled{cursor:default}
+.stamp{flex:none;white-space:nowrap;display:inline-flex;flex-direction:column;align-items:center;border:3px solid currentColor;border-radius:8px;padding:2px 9px 3px;font-family:Fredoka,sans-serif;font-weight:700;font-size:25px;line-height:1;transform:rotate(-8deg);color:var(--c);background:rgba(255,255,255,.75);vertical-align:middle}
+.stamp small{font-size:8.5px;font-family:Nunito,sans-serif;font-weight:900;letter-spacing:.4px;text-transform:uppercase}
+.stamp.sm{font-size:16px;padding:1px 6px;border-width:2px}.stamp.sm small{display:none}
+.stamp.just{animation:stampIn .38s ease-out}
+@keyframes stampIn{0%{transform:scale(2.8) rotate(-22deg);opacity:0}70%{transform:scale(.9) rotate(-8deg);opacity:1}100%{transform:scale(1) rotate(-8deg)}}
+@keyframes pulse{50%{opacity:.45}}
+@keyframes blink{50%{opacity:.2}}
+.q3{font-size:21px;margin-top:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:12px}
+.opt{position:relative;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 16px 16px 60px;min-height:86px;box-shadow:0 5px 0 var(--line);font-weight:700;cursor:pointer;transition:transform .12s}
+.opt:hover{transform:translateY(-2px)}
+.opt .L{position:absolute;left:14px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--night2);color:#fff;font-family:Fredoka,sans-serif;display:grid;place-items:center}
+.opt.sel{border-color:var(--teal);box-shadow:0 5px 0 var(--teal);transform:translateY(-3px)}.opt.sel .L{background:var(--teal)}
+.opt.ok{border-color:var(--F);box-shadow:0 5px 0 var(--F);background:#effaf2}.opt.ok .L{background:var(--F)}
+.opt.bad{border-color:var(--N);box-shadow:0 5px 0 var(--N);background:#fdf0ee}.opt.bad .L{background:var(--N)}
+.opt.done{cursor:default}.opt.done:hover{transform:none}
+.opt .fbk{display:block;margin-top:8px;font-weight:600;font-size:14.5px}
+.opt .badge{position:absolute;right:12px;top:-11px;font-family:Fredoka,sans-serif;font-size:12px;color:#fff;border-radius:6px;padding:1px 8px}
+.roll{display:grid;gap:10px;margin-top:14px}
+.rrow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) 120px;gap:14px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+.rrow.ok{border-color:var(--F)}.rrow.bad{border-color:var(--N)}
+.minis{display:flex;gap:7px;flex-wrap:wrap}
+.mstamp{width:48px;height:48px;border-radius:50%;border:0;font-family:Fredoka,sans-serif;font-size:17px;color:#fff;background:radial-gradient(circle at 32% 28%,#7a5236,#2e1d10 75%);box-shadow:0 4px 0 #1b1009}
+.mstamp.on{background:var(--c)}.mstamp:disabled{cursor:default}
+.slotR{min-height:64px;display:grid;place-items:center;border:2px dashed #c9b48a;border-radius:12px}
+.rwhy{grid-column:1/-1;font-size:14.5px;border-top:1px dashed var(--line);padding-top:8px}
+.fb{margin-top:18px;background:#eef7f6;border-radius:18px;padding:16px 18px;border:2px solid #cde6e3}
+.fb .talk{margin:0}
+.earned{font-family:Fredoka,sans-serif;font-size:32px;color:var(--gold);text-shadow:0 2px 0 var(--gold2);line-height:1;white-space:nowrap}
+.earned span{display:inline-block;animation:pop .45s both}.earned span.off{color:#d9cfb8;text-shadow:none}
+@keyframes pop{0%{transform:scale(0) rotate(-40deg)}80%{transform:scale(1.35)}100%{transform:scale(1)}}
+.lines{margin:8px 0 0;padding:0;list-style:none}
+.lines li{margin:10px 0;padding-left:30px;position:relative}
+.lines li .mk{position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:900}
+.mk.y{background:var(--F)}.mk.n{background:var(--N)}
+.basis{font-size:13px;color:var(--muted);margin-top:3px}
+.trap{display:flex;gap:12px;align-items:flex-start;margin-top:14px;background:#fff3d6;border:2px solid #f0c35a;border-radius:14px;padding:12px 14px;animation:wiggle .6s}
+.trap .tag{flex:none;font-family:Fredoka,sans-serif;font-weight:700;background:var(--red);color:#fff;border-radius:8px;padding:3px 10px;transform:rotate(-5deg);font-size:15px}
+@keyframes wiggle{0%,100%{transform:none}20%{transform:rotate(-1.2deg)}60%{transform:rotate(1.2deg)}}
+.warn{color:var(--N);font-weight:800}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.mapWrap{padding:0;overflow:hidden;background:#173540}
+.mapWrap svg{width:100%;height:auto;display:block}
+.mapHead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 22px;background:var(--paper)}
+.room{cursor:pointer}.room.locked,.room.empty{cursor:not-allowed}
+.room .glow{animation:pulse 1.3s infinite}
+.room:focus-visible{outline:none}.room:focus-visible .frame{stroke:#fff;stroke-width:6}
+.blink{animation:blink 1.1s infinite}
+#avatarG{transition:transform .9s cubic-bezier(.45,1.5,.45,1)}
+.quiz{max-width:780px;margin:0 auto}
+.qopts{display:grid;gap:10px;margin-top:16px}
+.qopt{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;font-weight:700;min-height:56px;box-shadow:0 4px 0 var(--line)}
+.qopt:hover{border-color:var(--teal)}
+.qopt .L{flex:none;width:32px;height:32px;border-radius:50%;background:var(--night2);color:#fff;font-family:Fredoka,sans-serif;display:grid;place-items:center}
+.qopt.ok{border-color:var(--F);background:#effaf2}.qopt.ok .L{background:var(--F)}
+.qopt.bad{border-color:var(--N);background:#fdf0ee}.qopt.bad .L{background:var(--N)}
+.qopt:disabled{cursor:default}
+.dots{display:flex;gap:6px;margin:10px 0 4px;flex-wrap:wrap}.dots i{width:12px;height:12px;border-radius:50%;background:#e0d4b8}.dots i.on{background:var(--teal)}.dots i.cur{background:var(--gold)}
+.folder{background:var(--manila);border-radius:6px 18px 18px 18px;padding:22px 24px;position:relative;margin-top:30px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.06)}
+.folder:before{content:"CASE FILE";position:absolute;top:-24px;left:0;background:var(--manila);padding:4px 18px 0;border-radius:10px 10px 0 0;font-family:Fredoka,sans-serif;color:#7a5a20;font-size:13px;letter-spacing:1px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}
+.fact{background:#fffaf0;border-radius:12px;padding:10px 12px}
+.fact span{display:block;font-size:12px;font-weight:800;color:var(--muted)}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.person{display:flex;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:10px;border:2px solid var(--line)}
+.person b{display:block;font-size:14px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.leg{display:flex;gap:14px;align-items:center;background:#fff;border-radius:14px;padding:10px 12px;border:2px solid var(--line);font-size:14px}
+.pcard{background:#fffaf0;border-radius:12px;padding:10px;font-size:13.5px;box-shadow:0 3px 7px rgba(0,0,0,.2)}
+.pcard h4{font-size:15px}.pcard ul{margin:6px 0 0;padding-left:16px}
+.dossier{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-top:16px}
+.dcard{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px}
+.dcard .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.dcard .earned{font-size:22px;flex:none}.dcard .top>div{flex:1}
+.dline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-size:13.5px;border-top:1px dashed var(--line);padding:6px 0;align-items:center}
+.dline>span:last-child{margin-left:auto;text-align:right}
+.cert{background:#fffdf5;border:12px double #c9a24a;border-radius:12px;padding:30px 24px;text-align:center;position:relative;overflow:hidden}
+.cert h1{font-size:44px;color:#5b4a1a}
+.cert .rank{font-family:Fredoka,sans-serif;font-size:30px;color:var(--teal2);margin:6px 0}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.metric{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px}
+.metric span{display:block;font-size:12.5px;font-weight:800;color:var(--muted)}.metric b{font-family:Fredoka,sans-serif;font-size:26px}
+.code{font-family:Consolas,Menlo,monospace;background:#f1ece0;border:1px solid var(--line);border-radius:10px;padding:10px 12px;word-break:break-word;text-align:left}
+dialog{max-width:1000px;width:calc(100% - 28px);border:none;border-radius:18px;padding:0;color:var(--ink);background:var(--paper)}
+dialog::backdrop{background:rgba(8,18,22,.7)}
+.dlg-head{position:sticky;top:0;z-index:2;background:var(--paper);display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:2px solid var(--line)}
+.dlg-head h2{font-size:21px}
+.dlg-body{padding:6px 20px 22px;max-height:78vh;overflow:auto}
+#ghost{position:fixed;z-index:60;pointer-events:none;left:0;top:0;transform:rotate(-4deg);opacity:.94}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50;width:100vw;height:100vh}
+@media(max-width:1000px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.goalrow{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}}
+@media(max-width:700px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:18px}.card,.card.static{width:100%}.rrow{grid-template-columns:1fr}.hero h1{font-size:40px}.steps{grid-template-columns:1fr}.ttl{font-size:27px}}
+@media(max-width:430px){.cols,.goalrow{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hud">
+  <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="9" fill="#cfe8ee" stroke="#f4b73e" stroke-width="3"/><path d="M20 20l8 8" stroke="#f4b73e" stroke-width="4" stroke-linecap="round"/></svg>Assessor's Desk</div>
+  <div class="track" id="track" aria-label="Mission progress"></div>
+  <span class="starsTot" id="starsTot"></span>
+  <button class="hbtn" data-act="open-case"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3zM8 7V4h8v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Case file</span></button>
+  <button class="hbtn" data-act="open-ref"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-4a3 3 0 0 0-3 3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Reference</span></button>
+  <button class="hbtn" data-act="lang" id="langBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span></span></button>
+  <button class="hbtn" data-act="restart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Restart</span></button>
+</header>
+<main id="app" tabindex="-1"></main>
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div class="dlg-head"><h2 id="dlgTitle"></h2><button class="btn" data-act="close-dlg" id="dlgClose">Close</button></div>
+  <div class="dlg-body" id="dlgBody"></div>
+</dialog>
+<div id="ghost" hidden></div>
+<canvas id="confetti" hidden></canvas>
+
+<script src="content.js"></script>
+<script src="content.tr.js"></script>
+<script>
+{
+/* =====================================================================
+   ENGINE: game screens, interaction and scoring.
+   All learner-facing TMMi content comes from content.js.
+   ===================================================================== */
+/* language: English (default) or Turkish; ?lang=tr / ?lang=en in the link also sets it */
+const LANGKEY = "co5-g13-lang";
+const LANG = (() => {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q === "tr" || q === "en") { try { localStorage.setItem(LANGKEY, q); } catch (e) {} return q; }
+  try { return localStorage.getItem(LANGKEY) === "tr" ? "tr" : "en"; } catch (e) { return "en"; }
+})();
+const TR = LANG === "tr" && typeof CONTENT_TR !== "undefined";
+const L = (en, tr) => TR ? tr : en;
+/* Turkish texts are copied over a clone of CONTENT; ids, answers and TMMi names stay as in content.js */
+const C = (() => {
+  if (!TR) return CONTENT;
+  const c = JSON.parse(JSON.stringify(CONTENT));
+  for (const [path, text] of Object.entries(CONTENT_TR)) {
+    const ks = path.split("."), last = ks.pop();
+    const o = ks.reduce((x, k) => x == null ? x : x[k], c);
+    if (o && typeof o[last] === "string") o[last] = text;
+  }
+  return c;
+})();
+const KEY = "co5-g13-assessors-desk-game";
+const SIG = String(JSON.stringify(CONTENT).length);  /* from the English content, so switching language keeps progress */
+const RL = TR ? { N: "Karşılanmadı", P: "Kısmen", L: "Büyük ölçüde", F: "Tamamen", NA: "Uygulanamaz", NR: "Puanlanmadı" }
+  : { N: "Not achieved", P: "Partially", L: "Largely", F: "Fully", NA: "Not applicable", NR: "Not rated" };
+const RC = { N: "var(--N)", P: "var(--P)", L: "var(--L)", F: "var(--F)", NA: "var(--NR)", NR: "var(--NR)" };
+const TODO = (JSON.stringify(C).match(/\[TEAM/g) || []).length;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const tx = s => esc(s).replace(/\[TEAM:?\s*([^\]]*)\]/g, (m, t) => `<span class="todo">✎ ${t || "to be written"}</span>`);
+const plain = s => String(s ?? "").replace(/\[TEAM:?\s*([^\]]*)\]/g, "…");
+const para = s => String(s ?? "").split(/\n{2,}/).filter(p => p.trim()).map(p => `<p>${tx(p).replace(/\n/g, "<br>")}</p>`).join("");
+const PAS = C.model.processAreas;
+const paById = id => PAS.find(p => p.id === id);
+const goalById = id => { for (const p of PAS) { const g = p.goals.find(x => x.id === id); if (g) return { pa: p, goal: g }; } return null; };
+const evById = id => C.evidence.find(e => e.id === id) || { id, type: "", title: L("Missing evidence ", "Eksik kanıt ") + id, source: "", body: "" };
+const hasTest = C.test.length > 0;
+const LET = "ABCDEFGH";
+
+/* ---------- characters ---------- */
+const MENTOR = { id: "mentor", name: L("Lead assessor", "Baş değerlendirici"), role: L("Your mentor", "Mentorun"), look: { skin: "#f3d2b8", hair: "#b9c2c8", style: "short", shirt: "#0f7c7a", top: "blazer", glasses: true, bg: "#d6eeea" } };
+const castById = id => id === "mentor" ? MENTOR : ((C.cast || []).find(c => c.id === id) || MENTOR);
+let uid = 0;
+const darker = (hex, f = 0.78) => { const n = parseInt(String(hex).slice(1), 16); return "#" + [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(v * f).toString(16).padStart(2, "0")).join(""); };
+function avatar(look, size = 84, attrs = "") {
+  const L = look || {}, id = "clip" + (++uid);
+  const skin = L.skin || "#e0ac80", hair = L.hair || "#3b2a20", shirt = L.shirt || "#34495e", bg = L.bg || "#f1e4c6";
+  const style = L.style || "short", brow = darker(hair, 0.75);
+  const dots = (arr, fill) => `<g fill="${fill}">${arr.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g>`;
+  const back = {
+    long: `<path d="M28 46 Q23 76 29 94 L71 94 Q77 76 72 46 Q71 19 50 19 Q29 19 28 46Z" fill="${hair}"/>`,
+    bun: `<circle cx="50" cy="17.5" r="9" fill="${hair}"/><circle cx="46.5" cy="14.5" r="3" fill="#fff" opacity=".12"/>`,
+    curly: dots([[30, 40, 9], [70, 40, 9], [32, 52, 6.5], [68, 52, 6.5]], hair)
+  }[style] || "";
+  const front = {
+    short: `<path d="M30.5 45 Q28 21 50 20.5 Q72 21 69.5 45 Q68 34 61 31.5 Q52 36 40 32.5 Q33 35 30.5 45Z" fill="${hair}"/>`,
+    side: `<path d="M30.5 47 Q27 21 50 20.5 Q73 21 69.5 43 Q63 30 45 33.5 Q36 36 30.5 47Z" fill="${hair}"/>`,
+    long: `<path d="M30.5 49 Q28 21 50 20.5 Q72 21 69.5 49 Q67 33 56 30 Q51 37 38 36 Q33 40 30.5 49Z" fill="${hair}"/>`,
+    bun: `<path d="M30.5 43 Q29.5 23.5 50 23 Q70.5 23.5 69.5 43 Q65 31 50 31 Q35 31 30.5 43Z" fill="${hair}"/>`,
+    curly: dots([[35, 30, 7], [43, 24.5, 7.5], [52, 23, 7.5], [60.5, 25.5, 7], [66, 32, 6], [33, 37, 5.5], [67, 39, 5], [48, 29.5, 5], [57, 30, 5]], hair)
+  }[style] || "";
+  const top = L.top || "shirt";
+  const body = `<path d="M12 106 Q14 77 37 71 L50 79 L63 71 Q86 77 88 106Z" fill="${shirt}"/>` +
+    (top === "blazer" ? `<path d="M37 71 L50 92 L45 106 L31 106 Q33 84 37 71Z M63 71 L50 92 L55 106 L69 106 Q67 84 63 71Z" fill="${darker(shirt, 0.8)}"/><path d="M41 70.5 L50 84 L59 70.5 L50 76Z" fill="#fff"/>`
+      : top === "hoodie" ? `<path d="M33 73 Q50 89 67 73 Q62 67.5 50 67.5 Q38 67.5 33 73Z" fill="${darker(shirt, 0.82)}"/><path d="M45 80 v10 M55 80 v10" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`
+      : `<path d="M40 70.5 L50 80 L60 70.5 L56 69.5 L50 75 L44 69.5Z" fill="#fff" opacity=".95"/>`) +
+    (L.tie ? `<path d="M48.6 79 h2.8 l1.8 12 -3.2 4 -3.2 -4z" fill="#c0392b"/>` : "") +
+    (L.badge ? `<path d="M41.5 72 L47 89 M58.5 72 L53 89" stroke="#f4b73e" stroke-width="1.5" fill="none"/><rect x="44.5" y="88" width="11" height="8.5" rx="1.6" fill="#fff" stroke="rgba(0,0,0,.2)"/><rect x="46.5" y="90.2" width="7" height="1.6" fill="#0f7c7a"/>` : "");
+  return `<svg class="av" viewBox="0 0 100 100" width="${size}" height="${size}" ${attrs} aria-hidden="true">
+    <defs><clipPath id="${id}"><circle cx="50" cy="50" r="48"/></clipPath></defs>
+    <circle cx="50" cy="50" r="48" fill="${bg}"/>
+    <g clip-path="url(#${id})">
+      <circle cx="28" cy="22" r="34" fill="#fff" opacity=".25"/>
+      ${back}${body}
+      <path d="M44 57 h12 v14 q-6 5 -12 0z" fill="${skin}"/>
+      <path d="M44 61 q6 4.5 12 0 v-4 h-12z" fill="rgba(0,0,0,.14)"/>
+      <ellipse cx="31.5" cy="47.5" rx="3.6" ry="5" fill="${skin}"/><ellipse cx="68.5" cy="47.5" rx="3.6" ry="5" fill="${skin}"/>
+      <ellipse cx="50" cy="45" rx="19" ry="21" fill="${skin}"/>
+      ${L.beard ? `<path d="M31.5 49 Q33 68 50 68.5 Q67 68 68.5 49 Q65 60 57 60.5 Q50 58 43 60.5 Q35 60 31.5 49Z" fill="${hair}"/>` : ""}
+      ${front}
+      <path d="M38.5 41 Q42.5 38.6 46.2 40.6 M53.8 40.6 Q57.5 38.6 61.5 41" stroke="${brow}" stroke-width="1.9" fill="none" stroke-linecap="round"/>
+      <ellipse cx="42.5" cy="46.5" rx="2.3" ry="2.8" fill="#1e2328"/><ellipse cx="57.5" cy="46.5" rx="2.3" ry="2.8" fill="#1e2328"/>
+      <circle cx="43.3" cy="45.5" r=".85" fill="#fff"/><circle cx="58.3" cy="45.5" r=".85" fill="#fff"/>
+      <path d="M50 48 Q48.4 52.6 50.9 53.4" stroke="rgba(0,0,0,.28)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <circle cx="38.5" cy="54" r="3.2" fill="#ff7b6b" opacity=".22"/><circle cx="61.5" cy="54" r="3.2" fill="#ff7b6b" opacity=".22"/>
+      <path d="M44.5 57 Q50 62.5 55.5 57 Q50 59.2 44.5 57Z" fill="#8c3a2b" stroke="#8c3a2b" stroke-width=".8" stroke-linejoin="round"/>
+      ${L.glasses ? `<g fill="rgba(255,255,255,.18)" stroke="#2b2f33" stroke-width="1.5"><rect x="36.8" y="42.2" width="11.4" height="8.6" rx="3.4"/><rect x="51.8" y="42.2" width="11.4" height="8.6" rx="3.4"/></g><path d="M48.2 45.6 Q50 44.6 51.8 45.6" stroke="#2b2f33" stroke-width="1.4" fill="none"/>` : ""}
+      ${L.earrings ? `<circle cx="31.3" cy="54.5" r="1.7" fill="#f4b73e"/><circle cx="68.7" cy="54.5" r="1.7" fill="#f4b73e"/>` : ""}
+    </g>
+    <circle cx="50" cy="50" r="48" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="2.5"/>
+  </svg>`;
+}
+const talk = (who, html, size = 72) => {
+  const p = castById(who);
+  return `<div class="talk">${avatar(p.look, size)}<div class="bubble"><div class="who">${tx(p.name)} · ${esc(p.role)}</div>${html}</div></div>`;
+};
+
+/* ---------- evidence kinds & icons ---------- */
+const KINDS = ["doc", "email", "interview", "metric", "minutes"];
+const KC = { doc: "#5e676d", email: "#2367a6", interview: "#8e44ad", metric: "#d9771e", minutes: "#1d8048" };
+const ICON = {
+  email: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+  interview: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+  metric: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-7M22 20H2" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>',
+  minutes: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="2"/><path d="M9 3h6v3H9zM8 11h8M8 15h6" stroke="currentColor" stroke-width="2" fill="none"/></svg>',
+  doc: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6z" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v5h5M9 12h7M9 16h7" stroke="currentColor" stroke-width="2" fill="none"/></svg>'
+};
+function kindOf(e) {
+  const t = String(((CONTENT.evidence.find(x => x.id === e.id)) || e).type || "");  /* icon from the English type */
+  if (/\[TEAM/.test(t)) return KINDS[Math.max(0, C.evidence.indexOf(e)) % 5];
+  if (/mail/i.test(t)) return "email";
+  if (/interview|görüşme|conversation/i.test(t)) return "interview";
+  if (/metric|chart|dashboard|data|kpi|statistic|figure/i.test(t)) return "metric";
+  if (/minute|meeting|toplantı/i.test(t)) return "minutes";
+  return "doc";
+}
+function cardHTML(e, i, opts = {}) {
+  const k = kindOf(e), sp = e.speaker ? castById(e.speaker) : null;
+  return `<div class="card ${opts.static ? "static" : ""} ${opts.sel ? "sel" : ""}" ${opts.static ? "" : `data-card="${i}" role="button" tabindex="0" aria-label="${L("Evidence", "Kanıt")} ${esc(e.id)}: ${L("select it, then choose a goal", "seç, sonra bir hedef seç")}"`} style="--kc:${KC[k]}">
+    <div class="kt">${ICON[k]}<span>${tx(e.type)}</span><span class="eid">${esc(e.id)}</span></div>
+    <h4>${tx(e.title)}</h4><div class="src">${tx(e.source)}</div>
+    ${sp ? `<div class="spk">${avatar(sp.look, 34)}<span class="small"><b>${tx(sp.name)}</b> · ${esc(sp.role)}</span></div>` : ""}
+    <div class="txt">${para(e.body)}</div></div>`;
+}
+const stampHTML = (r, cls = "") => r ? `<span class="stamp ${cls}" style="--c:${RC[r] || "var(--NR)"}">${esc(r)}<small>${esc(RL[r] || "")}</small></span>` : "";
+
+/* ---------- rooms ---------- */
+const ROOMS = [
+  { id: "office", label: L("Sponsor's office", "Sponsor ofisi"), floor: 0, col: 0, wall: "#f3e3c3" },
+  { id: "org", label: L("Test organization", "Test organizasyonu"), floor: 0, col: 1, wall: "#dcebe6" },
+  { id: "training", label: L("Training room", "Eğitim odası"), floor: 0, col: 2, wall: "#e6e1f2" },
+  { id: "review", label: L("Review room", "Gözden geçirme odası"), floor: 1, col: 0, wall: "#f6e0d6" },
+  { id: "lab", label: L("Performance lab", "Performans laboratuvarı"), floor: 1, col: 1, wall: "#d9e2ea" },
+  { id: "war", label: L("Assessment room", "Değerlendirme odası"), floor: 1, col: 2, wall: "#efe0c8" }
+];
+const roomOf = t => ROOMS.find(r => r.id === t.room) || ROOMS[5];
+const desk = (x, w) => `<rect x="${x}" y="126" width="${w}" height="9" rx="2" fill="#6d4c33"/><rect x="${x + 6}" y="135" width="6" height="19" fill="#6d4c33"/><rect x="${x + w - 12}" y="135" width="6" height="19" fill="#6d4c33"/>`;
+const FURN = {
+  office: `<rect x="150" y="34" width="72" height="62" fill="#26465a" stroke="#5b4a3a" stroke-width="4"/><path d="M156 96v-26h10v-12h12v38zM184 96v-34h14v34zM202 96v-20h14v20z" fill="#18303d"/><g fill="#ffd98a"><rect x="187" y="68" width="3" height="4"/><rect x="192" y="78" width="3" height="4"/><rect x="160" y="80" width="3" height="4"/><rect x="206" y="84" width="3" height="4"/></g>${desk(24, 112)}<rect x="56" y="94" width="44" height="28" rx="3" fill="#24323a"/><rect x="60" y="98" width="36" height="20" fill="#5fb3c8"/><path d="M188 154l-6-24h24l-6 24z" fill="#b5653a"/><circle cx="194" cy="120" r="12" fill="#3f8f5a"/><circle cx="185" cy="126" r="9" fill="#4fa86a"/><circle cx="203" cy="127" r="9" fill="#357a4c"/>`,
+  org: `<rect x="40" y="30" width="160" height="80" rx="6" fill="#fffaf0" stroke="#5b4a3a" stroke-width="3"/><g fill="#0f7c7a"><rect x="102" y="40" width="36" height="16" rx="3"/><rect x="58" y="80" width="32" height="14" rx="3"/><rect x="104" y="80" width="32" height="14" rx="3"/><rect x="150" y="80" width="32" height="14" rx="3"/></g><path d="M120 56v12M74 68h92M74 68v12M120 68v12M166 68v12" stroke="#5b4a3a" stroke-width="2" fill="none"/>${desk(70, 100)}`,
+  training: `<rect x="26" y="28" width="134" height="76" rx="4" fill="#fff" stroke="#9aa5ab" stroke-width="4"/><path d="M38 50h60M38 64h80M38 78h46" stroke="#2367a6" stroke-width="3" stroke-linecap="round"/><path d="M108 86l14-22 14 14 12-18" stroke="#d64541" stroke-width="3" fill="none"/><rect x="176" y="34" width="44" height="62" rx="4" fill="#f4b73e"/><path d="M186 52h24M186 62h18M186 72h22" stroke="#7a5a20" stroke-width="3"/><g fill="#2f4f5a">${[30, 82, 134, 186].map(x => `<rect x="${x}" y="122" width="30" height="8" rx="2"/><rect x="${x + 4}" y="130" width="4" height="24"/><rect x="${x + 22}" y="130" width="4" height="24"/><rect x="${x}" y="102" width="6" height="22" rx="2"/>`).join("")}</g>`,
+  review: `<rect x="30" y="34" width="72" height="46" rx="4" fill="#fffaf0" stroke="#5b4a3a" stroke-width="3"/><path d="M40 48h50M40 58h34M40 68h40" stroke="#9aa5ab" stroke-width="3"/><path d="M78 64l6 6 11-14" stroke="#1d8048" stroke-width="3.5" fill="none"/><ellipse cx="124" cy="124" rx="88" ry="16" fill="#6d4c33"/><rect x="118" y="128" width="12" height="26" fill="#6d4c33"/><rect x="78" y="104" width="34" height="22" fill="#fffaf0" stroke="#9aa5ab" transform="rotate(-8 95 115)"/><rect x="128" y="102" width="34" height="22" fill="#fffaf0" stroke="#9aa5ab" transform="rotate(6 145 113)"/><circle cx="182" cy="66" r="15" fill="#cfe8ee" stroke="#2f4f5a" stroke-width="5"/><path d="M193 77l14 14" stroke="#2f4f5a" stroke-width="6" stroke-linecap="round"/>`,
+  lab: `${[22, 74].map(x => `<rect x="${x}" y="36" width="44" height="118" rx="4" fill="#24323a"/>${[0, 1, 2, 3, 4].map(i => `<rect x="${x + 6}" y="${44 + i * 21}" width="32" height="13" rx="2" fill="#344955"/><circle cx="${x + 12}" cy="${50.5 + i * 21}" r="2.6" fill="${i % 2 ? "#4ade80" : "#f4b73e"}" ${i === 2 ? 'class="blink"' : ""}/>`).join("")}`).join("")}<g transform="translate(174,96)"><path d="M-40 0a40 40 0 0 1 80 0" fill="none" stroke="#d6d0c0" stroke-width="10"/><path d="M-40 0a40 40 0 0 1 58 -35" fill="none" stroke="#d64541" stroke-width="10"/><path d="M0 0l22-25" stroke="#1e2328" stroke-width="4" stroke-linecap="round"/><circle r="6" fill="#1e2328"/></g><text x="174" y="124" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="14" fill="#1e2328">LOAD</text>`,
+  war: `<rect x="24" y="26" width="192" height="88" rx="4" fill="#c99a5e" stroke="#7a4f27" stroke-width="5"/><rect x="40" y="38" width="34" height="26" fill="#fffaf0" transform="rotate(-6 57 51)"/><rect x="104" y="44" width="34" height="26" fill="#f4dca6" transform="rotate(4 121 57)"/><rect x="164" y="36" width="34" height="26" fill="#fffaf0" transform="rotate(-3 181 49)"/><rect x="70" y="78" width="34" height="26" fill="#f4dca6" transform="rotate(5 87 91)"/><rect x="140" y="80" width="34" height="26" fill="#fffaf0" transform="rotate(-5 157 93)"/><path d="M57 44L121 50L181 42M121 50L87 84L157 86" stroke="#d64541" stroke-width="2" fill="none"/><g fill="#d64541"><circle cx="57" cy="44" r="3.5"/><circle cx="121" cy="50" r="3.5"/><circle cx="181" cy="42" r="3.5"/><circle cx="87" cy="84" r="3.5"/><circle cx="157" cy="86" r="3.5"/></g>${desk(50, 140)}`
+};
+
+/* ---------- flow & state ---------- */
+const FLOW = [{ k: "welcome" }];
+if (hasTest) FLOW.push({ k: "test", which: "pre" });
+FLOW.push({ k: "brief" }, { k: "wall" });
+C.tasks.forEach((t, i) => FLOW.push({ k: "map", idx: i }, { k: "task", idx: i }));
+FLOW.push({ k: "report" });
+if (hasTest) FLOW.push({ k: "test", which: "post" });
+FLOW.push({ k: "finish" });
+const stepOf = (k, id) => FLOW.findIndex(f => f.k === k && (id == null || f.which === id || (f.idx != null && C.tasks[f.idx].id === id)));
+
+const fresh = () => ({ sig: SIG, step: 0, answers: {}, graded: {}, draft: {}, pre: null, post: null, startedAt: null, finishedAt: null, lastRoom: null });
+let S = (() => { try { const s = JSON.parse(localStorage.getItem(KEY)); return s && s.sig === SIG ? s : fresh(); } catch (e) { return fresh(); } })();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+let SEL = null, JUST = null, MSG = "";
+
+const starsOf = id => { const g = S.graded[id]; return g && g.max ? Math.round(3 * g.points / g.max) : 0; };
+const totalStars = () => C.tasks.reduce((a, t) => a + starsOf(t.id), 0);
+const totals = () => Object.values(S.graded).reduce((a, g) => ({ p: a.p + g.points, m: a.m + g.max }), { p: 0, m: 0 });
+const nextTaskIdx = () => { const i = C.tasks.findIndex(t => !S.graded[t.id]); return i < 0 ? C.tasks.length : i; };
+const starRow = (n, anim) => `<span class="earned" aria-label="${n} ${L("of 3 stars", "/ 3 yıldız")}">${[0, 1, 2].map(i => `<span class="${i < n ? "" : "off"}" style="animation-delay:${anim ? i * 0.18 : 0}s">★</span>`).join("")}</span>`;
+const rankOf = pct => pct >= 0.85 ? L("Lead Assessor", "Baş Değerlendirici") : pct >= 0.6 ? L("Assessor", "Değerlendirici") : pct >= 0.35 ? L("Junior Assessor", "Yardımcı Değerlendirici") : L("Assessor in Training", "Stajyer Değerlendirici");
+
+function draftOf(t) {
+  if (S.answers[t.id]) return S.answers[t.id];
+  if (!S.draft[t.id]) S.draft[t.id] = t.type === "sort" ? { items: t.items.map(() => null), rating: null }
+    : t.type === "choice" ? { chosen: [] } : { rows: t.rows.map(() => null) };
+  return S.draft[t.id];
+}
+
+/* ---------- views ---------- */
+function heroArt() {
+  return `<svg class="art" viewBox="0 0 440 340" role="img" aria-label="An assessor's folder with a Level 3 stamp and a magnifying glass">
+    <ellipse cx="220" cy="318" rx="180" ry="14" fill="rgba(80,50,10,.18)"/>
+    <path d="M48 78h120l18 20h206v206H48z" fill="#e2b866"/>
+    <g transform="rotate(-9 150 160)"><rect x="90" y="70" width="150" height="190" rx="6" fill="#fff" stroke="#ddd"/><rect x="90" y="70" width="150" height="10" fill="#2367a6"/><path d="M106 104h110M106 120h96M106 136h104M106 152h70" stroke="#cdd4d8" stroke-width="6" stroke-linecap="round"/></g>
+    <g transform="rotate(7 280 160)"><rect x="210" y="66" width="150" height="190" rx="6" fill="#fff" stroke="#ddd"/><rect x="210" y="66" width="150" height="10" fill="#d9771e"/><path d="M228 140v40M252 120v60M276 150v30M300 104v76" stroke="#d9771e" stroke-width="12" stroke-linecap="round"/></g>
+    <path d="M36 140h368l-16 168H52z" fill="#f4dca6" stroke="#c9a24a" stroke-width="3"/>
+    <g transform="rotate(-9 220 226)"><rect x="118" y="192" width="204" height="64" rx="10" fill="none" stroke="#d64541" stroke-width="6"/><text x="220" y="236" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="32" font-weight="700" fill="#d64541">LEVEL 3 ?</text></g>
+    <g transform="translate(338 92) rotate(24)"><circle r="50" fill="rgba(207,232,238,.55)" stroke="#2f4f5a" stroke-width="12"/><rect x="-8" y="50" width="16" height="78" rx="8" fill="#5b3a22"/></g>
+    ${avatar(MENTOR.look, 96, 'x="20" y="200"')}
+  </svg>`;
+}
+
+function vWelcome() {
+  return `<section class="panel hero">
+    <div>
+      <div class="kicker">${esc(C.meta.team)} · TMMi Level 3 · TAMAR</div>
+      <h1>Assessor's Desk</h1>
+      <div class="tag">${L("Inspect the evidence. Stamp the goals. Decide the level.", "Kanıtı incele. Hedefleri damgala. Seviyeye karar ver.")}</div>
+      ${para(C.case.role)}
+      <div class="steps">
+        <div class="step"><b class="n">1</b><span>${L(`<b>Read the case file</b> of ${tx(C.case.company)}.`, `${tx(C.case.company)} <b>vaka dosyasını oku</b>.`)}</span></div>
+        <div class="step"><b class="n">2</b><span>${L("<b>Walk the building</b>: each room is a mission.", "<b>Binayı gez</b>: her oda bir görev.")}</span></div>
+        <div class="step"><b class="n">3</b><span>${L("<b>Pin evidence</b> on the Level 3 wall and <b>stamp</b> goals N/P/L/F.", "Kanıtları Level 3 duvarına <b>iğnele</b>, hedefleri N/P/L/F ile <b>damgala</b>.")}</span></div>
+        <div class="step"><b class="n">4</b><span>${L("<b>Decide the level</b> and earn your assessor rank.", "<b>Seviyeye karar ver</b> ve değerlendirici rütbeni kazan.")}</span></div>
+      </div>
+      <p class="small muted">${L(`About ${esc(C.meta.minutes)} minutes · play alone · ${hasTest ? `a short ${C.test.length}-question check at the start and end · ` : ""}progress is saved in this browser.`, `Yaklaşık ${esc(C.meta.minutes)} dakika · tek başına oyna · ${hasTest ? `başta ve sonda ${C.test.length} soruluk kısa bir test · ` : ""}ilerlemen bu tarayıcıda kaydedilir.`)}</p>
+      ${TODO ? `<p><span class="draft">${L(`Draft: ${TODO} texts still to be written by the team (✎)`, `Taslak: ekibin yazacağı ${TODO} metin var (✎)`)}</span></p>` : ""}
+      <div class="spread" style="justify-content:flex-start"><button class="btn go" data-act="start">${S.startedAt ? L("Continue mission", "Göreve devam et") : L("Start mission", "Göreve başla")} →</button><button class="btn" data-act="lang">${L("🌐 Türkçe oyna", "🌐 Play in English")}</button></div>
+    </div>
+    <div>${heroArt()}</div>
+  </section>`;
+}
+
+function vTest(which) {
+  const post = which === "post", T = C.test;
+  const R = S[which] || (S[which] = { answers: [], done: false, reveal: false, score: 0 });
+  const head = `<div class="kicker">${post ? L("Final check", "Son test") : L("Starting check", "Ön test")}</div>`;
+  if (R.done) {
+    return `<section class="panel quiz">${head}<h2 class="ttl">${post ? L("Final check complete", "Son test tamamlandı") : L("Thanks! Now to the case.", "Teşekkürler! Şimdi vakaya geçelim.")}</h2>
+      <p>${post ? L(`You answered <b>${R.score} of ${T.length}</b> correctly.`, `<b>${T.length} sorudan ${R.score}</b> tanesini doğru cevapladın.`) : L("You will see the answers to these questions at the very end.", "Bu soruların cevaplarını en sonda göreceksin.")}</p>
+      <div class="dots">${T.map((q, i) => `<i class="${post ? (R.answers[i] === q.answer ? "on" : "cur") : "on"}"></i>`).join("")}</div>
+      <div class="spread"><span></span><button class="btn go" data-act="next">${L("Continue", "Devam")} →</button></div></section>`;
+  }
+  const i = R.reveal ? R.answers.length - 1 : R.answers.length, q = T[i];
+  return `<section class="panel quiz">${head}
+    <div class="dots">${T.map((_, j) => `<i class="${j < i ? "on" : j === i ? "cur" : ""}"></i>`).join("")}</div>
+    <h2 class="ttl">${i + 1}. ${tx(q.q)}</h2>
+    <p class="small muted">${post ? L("Answer, then see the correct answer.", "Cevapla, sonra doğru cevabı gör.") : L("Answer on your own. No feedback yet: this only shows what you knew before.", "Kendi başına cevapla. Henüz geri bildirim yok: bu sadece önceden ne bildiğini gösterir.")}</p>
+    <div class="qopts">${q.options.map((o, j) => {
+      let cls = "";
+      if (R.reveal) cls = j === q.answer ? "ok" : (R.answers[i] === j ? "bad" : "");
+      return `<button class="qopt ${cls}" data-qopt="${j}" ${R.reveal ? "disabled" : ""}><span class="L">${LET[j]}</span><span>${tx(o)}</span></button>`;
+    }).join("")}</div>
+    ${R.reveal ? `<div class="spread"><span class="${R.answers[i] === q.answer ? "" : "warn"}"><b>${R.answers[i] === q.answer ? L("Correct!", "Doğru!") : L("Not quite.", "Tam değil.")}</b></span><button class="btn go" data-act="qnext">${i + 1 < T.length ? L("Next question", "Sonraki soru") : L("Finish", "Bitir")} →</button></div>` : ""}
+  </section>`;
+}
+
+function vBrief() {
+  const c = C.case;
+  return `<section class="panel">
+    <div class="kicker">${L("Mission briefing", "Görev brifingi")}</div><h2 class="ttl">${tx(c.company)}</h2>
+    ${talk("mentor", `<p>${L("Welcome to the team. Read the case file carefully: every document you meet later comes from this company.", "Ekibe hoş geldin. Vaka dosyasını dikkatle oku: ileride göreceğin her belge bu şirketten geliyor.")}</p>`)}
+    <div class="folder">
+      <p style="font-size:18px"><b>${tx(c.tagline)}</b></p>${para(c.profile)}
+      <div class="facts">${c.facts.map(([k, v]) => `<div class="fact"><span>${tx(k)}</span>${tx(v)}</div>`).join("")}</div>
+      <h3>${L("Why an assessment now?", "Neden şimdi bir değerlendirme?")}</h3>${para(c.request)}
+    </div>
+    <h3 style="margin-top:20px">${L("People you will meet", "Tanışacağın kişiler")}</h3>
+    <div class="cast">${(C.cast || []).map(p => `<div class="person">${avatar(p.look, 56)}<div><b>${tx(p.name)}</b><span class="small muted">${esc(p.role)}</span></div></div>`).join("")}
+      <div class="person">${avatar(MENTOR.look, 56)}<div><b>${MENTOR.name}</b><span class="small muted">${L(`${MENTOR.role} on this assessment`, `Bu değerlendirmede ${MENTOR.role.toLocaleLowerCase("tr")}`)}</span></div></div></div>
+    <div class="spread"><button class="btn" data-act="back">← ${L("Back", "Geri")}</button><button class="btn go" data-act="next">${L("Study the evidence wall", "Kanıt duvarını incele")} →</button></div>
+  </section>`;
+}
+
+function wallIntro() {
+  const r = C.reference;
+  return `<div class="wall"><h3>${L("The Level 3 evidence wall", "Level 3 kanıt duvarı")}</h3><div class="cols">${PAS.map(p => `<div class="pcard"><h4>${esc(p.name)} <span class="chip">${esc(p.unit)}</span></h4>
+      <div class="small muted">TMMi v2.0, ${tx(p.page)}</div>${para(p.purpose)}<ul>${p.goals.map(g => `<li>${tx(g.name)}</li>`).join("")}</ul></div>`).join("")}</div></div>
+    <h3 style="margin-top:18px">${L("Your stamps", "Damgaların")}</h3>
+    <div class="legend">${r.scale.map(s => `<div class="leg">${stampHTML(s[0])}<span><b>${esc(s[1])}</b> · ${esc(s[2])}<br><span class="muted">${esc(s[3])}</span></span></div>`).join("")}
+      ${r.nominal.map(s => `<div class="leg">${stampHTML(s[0])}<span><b>${esc(s[1])}</b><br><span class="muted">${esc(s[2])}</span></span></div>`).join("")}</div>
+    <h3 style="margin-top:18px">${L("Rating rules", "Puanlama kuralları")}</h3><ul>${r.rules.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+    <p class="small muted">${L("Source", "Kaynak")}: ${esc(r.source)}</p>`;
+}
+function vWall() {
+  return `<section class="panel"><div class="kicker">${L("Training", "Hazırlık")}</div><h2 class="ttl">${L("Know your wall and your stamps", "Duvarını ve damgalarını tanı")}</h2>
+    ${talk("mentor", `<p>${L("Each column is a Level 3 process area and each card is one of its goals. In the rooms you will pin documents on the goal they support, or throw them in the bin if they are not valid evidence. Then you stamp the goal. This page stays open under <b>Reference</b>.", "Her sütun bir Level 3 süreç alanı (process area), her kart da onun hedeflerinden (goal) biri. Odalarda belgeleri destekledikleri hedefe iğneleyecek, geçerli kanıt değillerse çöpe atacaksın. Sonra hedefi damgalayacaksın. Bu sayfa üst menüde <b>Referans</b> altında hep açık.")}</p>`)}
+    ${wallIntro()}
+    <div class="spread"><button class="btn" data-act="back">← ${L("Back", "Geri")}</button><button class="btn go" data-act="next">${L("Enter the building", "Binaya gir")} →</button></div></section>`;
+}
+
+/* ---------- map ---------- */
+function roomStatus() {
+  const st = {}, nx = nextTaskIdx();
+  ROOMS.forEach(r => {
+    const idx = C.tasks.map((t, i) => roomOf(t).id === r.id ? i : -1).filter(i => i >= 0);
+    st[r.id] = !idx.length ? "empty" : idx.every(i => S.graded[C.tasks[i].id]) ? "done" : idx.includes(nx) ? "current" : "locked";
+  });
+  return st;
+}
+const RX = c => 110 + c * 250, RY = f => 150 + f * 195;
+function roomSVG(r, st) {
+  const x = RX(r.col), y = RY(r.floor), w = 240, h = 180;
+  const ts = C.tasks.filter(t => roomOf(t).id === r.id);
+  const stars = ts.reduce((a, t) => a + starsOf(t.id), 0), max = ts.length * 3;
+  const lw = r.label.length * 8.4 + 20;
+  const shown = Math.round(stars / Math.max(max, 1) * 3);
+  return `<g class="room ${st}" data-room="${r.id}" ${st === "locked" || st === "empty" ? "" : 'tabindex="0" role="button"'} aria-label="${esc(r.label)}: ${st}">
+    <rect class="frame" x="${x}" y="${y}" width="${w}" height="${h}" fill="${r.wall}" stroke="#5b4a3a" stroke-width="3"/>
+    <rect x="${x}" y="${y + h - 26}" width="${w}" height="26" fill="#8a6a4a"/>
+    <g transform="translate(${x},${y})">${FURN[r.id]}</g>
+    <rect x="${x + 8}" y="${y + 8}" width="${lw}" height="25" rx="7" fill="#fffaf0" stroke="#5b4a3a" stroke-width="1.5"/>
+    <text x="${x + 18}" y="${y + 26}" font-family="Fredoka, sans-serif" font-size="15" fill="#1e2328">${esc(r.label)}</text>
+    ${st === "locked" ? `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="rgba(10,22,28,.66)"/><g transform="translate(${x + w / 2},${y + h / 2 + 4})"><rect x="-16" y="-6" width="32" height="26" rx="5" fill="#f4dca6"/><path d="M-10 -6v-8a10 10 0 0 1 20 0v8" fill="none" stroke="#f4dca6" stroke-width="5"/></g>` : ""}
+    ${st === "current" ? `<rect class="glow" x="${x + 3}" y="${y + 3}" width="${w - 6}" height="${h - 6}" fill="none" stroke="#f4b73e" stroke-width="7" rx="4"/><g transform="translate(${x + w - 64},${y + 10})"><rect width="56" height="25" rx="12" fill="#f4b73e"/><text x="28" y="18" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="14" fill="#3a2600">${L("ENTER", "GİR")}</text></g>` : ""}
+    ${st === "done" ? `<g transform="translate(${x + w - 94},${y + h - 30})"><rect width="86" height="27" rx="13" fill="#173540"/><text x="43" y="19" text-anchor="middle" font-size="16" fill="#f4b73e" font-family="Fredoka, sans-serif">${"★".repeat(shown)}${"☆".repeat(3 - shown)}</text></g>` : ""}
+  </g>`;
+}
+function avatarPos(roomId) { const r = ROOMS.find(x => x.id === roomId); return r ? [RX(r.col) + 10, RY(r.floor) + 92] : [24, 478]; }
+function mapSVG(fromRoom, toRoom) {
+  const st = roomStatus();
+  const company = /\[TEAM/.test(C.case.company) ? "HEADQUARTERS" : plain(C.case.company).toUpperCase().slice(0, 34);
+  const [fx, fy] = avatarPos(fromRoom);
+  return `<svg viewBox="0 0 960 600" role="img" aria-label="${L("Company building. Rooms unlock one by one.", "Şirket binası. Odalar sırayla açılır.")}">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c3f52"/><stop offset=".62" stop-color="#e98d5b"/><stop offset="1" stop-color="#f6c177"/></linearGradient></defs>
+    <rect width="960" height="600" fill="url(#sky)"/><circle cx="845" cy="92" r="44" fill="#ffd98a" opacity=".9"/>
+    <g fill="#1d3442">${[[0, 330, 70, 220], [52, 280, 44, 270], [880, 300, 80, 250], [905, 250, 34, 300]].map(b => `<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}"/>`).join("")}</g>
+    <g fill="#ffd98a" opacity=".7">${[[14, 350], [30, 380], [62, 300], [74, 340], [892, 330], [918, 280], [930, 360]].map(p => `<rect x="${p[0]}" y="${p[1]}" width="5" height="7"/>`).join("")}</g>
+    <rect y="548" width="960" height="52" fill="#24413a"/><rect y="548" width="960" height="7" fill="#3c5f55"/>
+    <rect x="90" y="96" width="780" height="455" rx="6" fill="#efe6d2" stroke="#5b4a3a" stroke-width="4"/>
+    <rect x="90" y="96" width="780" height="42" fill="#5b4a3a"/>
+    <text x="480" y="125" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="22" fill="#ffd98a" letter-spacing="2">${esc(company)}</text>
+    <rect x="90" y="338" width="780" height="6" fill="#5b4a3a"/>
+    ${ROOMS.map(r => roomSVG(r, st[r.id])).join("")}
+    <g id="avatarG" data-to="${toRoom || ""}" style="transform:translate(${fx}px,${fy}px)">
+      <ellipse cx="30" cy="64" rx="20" ry="5" fill="rgba(0,0,0,.25)"/>
+      <path d="M30 66 L16 44 A20 20 0 1 1 44 44 Z" fill="#f4b73e" stroke="#3a2600" stroke-width="2"/>
+      ${avatar(MENTOR.look, 36, 'x="12" y="9"')}
+    </g>
+  </svg>`;
+}
+function vMap() {
+  const nx = nextTaskIdx(), allDone = nx >= C.tasks.length;
+  const cur = C.tasks[Math.min(nx, C.tasks.length - 1)];
+  const to = allDone ? roomOf(C.tasks[C.tasks.length - 1]).id : roomOf(cur).id;
+  return `<section class="panel mapWrap">
+    <div class="mapHead"><div><div class="kicker">${allDone ? L("Mission complete", "Görev tamamlandı") : L(`Mission ${nx + 1} of ${C.tasks.length}`, `Görev ${nx + 1} / ${C.tasks.length}`)}</div>
+      <h2 style="font-size:26px">${allDone ? L("All rooms inspected", "Tüm odalar incelendi") : `${L("Next", "Sıradaki")}: ${esc(roomOf(cur).label)}`}</h2>
+      <div class="small muted">${allDone ? L("Open any room to review it, or continue to the report.", "Bir odaya tekrar bakmak için onu aç ya da rapora geç.") : `${tx(cur.title)} · ${tx(cur.unit)}`}</div></div>
+      <div class="starsTot" style="color:#b8862a">${totalStars()} / ${C.tasks.length * 3} ★</div></div>
+    ${mapSVG(S.lastRoom, to)}
+    <div class="mapHead"><button class="btn" data-act="back">← ${L("Back", "Geri")}</button>
+      <button class="btn go" data-act="${allDone ? "to-report" : "enter"}">${allDone ? L("Go to the report", "Rapora git") : L(`Enter the ${esc(roomOf(cur).label.toLowerCase())}`, `Gir: ${esc(roomOf(cur).label)}`)} →</button></div>
+  </section>`;
+}
+
+/* ---------- tasks ---------- */
+function pinHTML(it, i, g) {
+  const e = evById(it.evidence), k = kindOf(e), r = g && g.items[i];
+  return `<button class="pin ${r ? (r.ok ? "ok" : "bad") : ""}" ${g ? "disabled" : `data-unpin="${i}" title="${L("Take back to the tray", "Tepsiye geri al")}"`} style="--kc:${KC[k]}">${ICON[k]}<span class="pt">${esc(e.id)} · ${esc(plain(e.title))}</span>${r ? `<span class="mk">${r.ok ? "✅" : "❌"}</span>` : ""}</button>`;
+}
+function slotHTML(t, p, gl, d, g) {
+  const here = t.items.map((it, i) => ({ it, i })).filter(({ i }) => d.items[i] && d.items[i].pa === p.id && d.items[i].goal === gl.id);
+  const ghosts = g ? t.items.map((it, i) => ({ it, i })).filter(({ it, i }) => it.expert.pa === p.id && it.expert.goal === gl.id && !g.items[i].ok) : [];
+  const target = t.rate.goal === gl.id, can = SEL != null && !g;
+  return `<div class="slot ${target ? "target" : ""} ${can ? "can" : ""}" data-slot="${p.id}|${gl.id}" ${can ? 'role="button" tabindex="0"' : ""}>
+    ${target ? `<span class="rib">${L("rate this goal", "bunu puanla")}</span>` : ""}<span class="gname">${tx(gl.name).replace(/\s*\((p\. \d+)\)$/, ' <small class="pg">$1</small>')}</span>
+    ${here.map(({ it, i }) => pinHTML(it, i, g)).join("")}
+    ${ghosts.map(({ it }) => `<div class="pin ghost" style="--kc:var(--F)">${esc(it.evidence)} ${L("belongs here", "buraya ait")}</div>`).join("")}
+    ${target && d.rating ? `<div class="stampHere">${stampHTML(d.rating, JUST === "rating" ? "just" : "")}</div>` : ""}
+  </div>`;
+}
+/* each room shows only its own process areas; the full wall is on the intro screen and in Reference */
+function wallOf(t) { return t.wall ? t.wall.map(paById).filter(Boolean) : PAS.filter(p => t.items.some(it => it.expert.pa === p.id)); }
+function sortUI(t, d, g) {
+  const shown = wallOf(t), solo = shown.length === 1;
+  const tray = t.items.map((it, i) => d.items[i] ? "" : cardHTML(evById(it.evidence), i, { sel: SEL === i })).join("");
+  const binPins = t.items.map((it, i) => ({ it, i })).filter(({ i }) => d.items[i] && d.items[i].pa === "none");
+  const binGhost = g ? t.items.filter((it, i) => it.expert.pa === "none" && !g.items[i].ok) : [];
+  const tg = goalById(t.rate.goal), can = SEL != null && !g;
+  return `${g ? "" : `<div class="trayWrap"><h3>${L("Evidence tray", "Kanıt tepsisi")} <small>${SEL == null ? L("Drag a document onto the wall, or click it and then click a goal.", "Bir belgeyi duvara sürükle ya da belgeye, sonra bir hedefe tıkla.") : L("Now click the goal (or the bin) where this document belongs. Esc cancels.", "Şimdi bu belgenin ait olduğu hedefe (ya da çöpe) tıkla. Esc iptal eder.")}</small></h3>
+      <div class="tray">${tray || `<div class="emptyTray">${L("All documents are pinned. Click a pin to take it back.", "Tüm belgeler iğnelendi. Geri almak için bir iğneye tıkla.")}</div>`}</div></div>`}
+    <div class="wall"><h3>${L("Level 3 evidence wall", "Level 3 kanıt duvarı")} <small>${L("this room", "bu oda")}: ${shown.map(p => esc(p.name)).join(" + ")}</small></h3>
+      <div class="cols n${shown.length}" style="--n:${shown.length}">${shown.map(p => `<div class="col"><h4>${esc(p.name)}<span class="chip">${esc(p.unit)}</span></h4><div class="${solo ? "goalrow" : ""}" style="--g:${Math.min(p.goals.length, 5)}">${p.goals.map(gl => slotHTML(t, p, gl, d, g)).join("")}</div></div>`).join("")}</div>
+      <div class="bin ${can ? "can" : ""}" data-slot="none|" ${can ? 'role="button" tabindex="0"' : ""}>
+        <svg class="can-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-1.4 13H6.4zM3 7h18M9 7V4h6v3" fill="none" stroke="#f4dca6" stroke-width="2" stroke-linejoin="round"/></svg>
+        <div><b>${L("Not valid evidence", "Geçerli kanıt değil")}</b><div class="small" style="opacity:.8">${L("Bin documents that cannot support any goal", "Hiçbir hedefi destekleyemeyen belgeleri çöpe at")}</div></div>
+        <div class="pins">${binPins.map(({ it, i }) => pinHTML(it, i, g)).join("")}${binGhost.map(it => `<div class="pin ghost">${esc(it.evidence)} ${L("belongs here", "buraya ait")}</div>`).join("")}</div>
+      </div>
+    </div>
+    <div class="stampDesk"><div class="lbl"><b>${L("Stamp the goal", "Hedefi damgala")}</b>${tg ? `${esc(tg.pa.name)} › ${tx(tg.goal.name)}` : ""}<div class="small" style="opacity:.8">${L("How far is this goal achieved, based on the evidence?", "Kanıtlara göre bu hedef ne ölçüde karşılanmış?")}</div></div>
+      <div class="stampbar">${(t.rate.options || ["N", "P", "L", "F"]).map(r => `<button class="stampbtn ${d.rating === r ? "on" : ""}" style="--c:${RC[r]}" data-stamp="${r}" ${g ? "disabled" : ""} aria-label="${L("Stamp", "Damga")} ${RL[r]}">${r}<small>${RL[r]}</small></button>`).join("")}</div></div>`;
+}
+function choiceUI(t, d, g) {
+  const multi = (t.select || 1) > 1;
+  return `<h3 class="q3">${tx(t.question)}</h3>${multi ? `<p class="small muted">${L(`Choose ${t.select}.`, `${t.select} tane seç.`)}</p>` : ""}
+    <div class="opts">${t.options.map((o, j) => {
+      const isC = d.chosen.includes(o.id);
+      const cls = g ? (o.correct ? "ok" : (isC ? "bad" : "")) + " done" : (isC ? "sel" : "");
+      const badge = g && o.correct ? `<span class="badge" style="background:var(--F)">${L("Expert choice", "Uzman seçimi")}</span>` : g && isC ? `<span class="badge" style="background:var(--N)">${L("Your choice", "Senin seçimin")}</span>` : "";
+      return `<div class="opt ${cls}" ${g ? "" : `data-opt="${esc(o.id)}" role="button" tabindex="0"`} aria-pressed="${isC}">${badge}<span class="L">${LET[j]}</span>${tx(o.text)}
+        ${g && (isC || o.correct) ? `<span class="fbk">${tx(o.feedback)}</span>` : ""}</div>`;
+    }).join("")}</div>`;
+}
+function tableUI(t, d, g) {
+  return `<div class="roll">${t.rows.map((r, i) => {
+    const res = g && g.rows[i];
+    return `<div class="rrow ${res ? (res.ok ? "ok" : "bad") : ""}"><div><b>${tx(r.label)}</b><div class="small muted">${tx(r.info)}</div></div>
+      <div class="minis">${t.choices.map(c => `<button class="mstamp ${d.rows[i] === c ? "on" : ""}" style="--c:${RC[c]}" data-row="${i}" data-val="${c}" ${g ? "disabled" : ""} aria-label="${esc(plain(r.label))}: ${RL[c]}">${c}</button>`).join("")}</div>
+      <div class="slotR">${d.rows[i] ? stampHTML(d.rows[i], JUST === "row" + i ? "just" : "") : `<span class="small muted">${L("stamp here", "buraya damgala")}</span>`}</div>
+      ${res ? `<div class="rwhy">${res.ok ? "✅" : "❌"} ${L("Expert", "Uzman")}: ${stampHTML(r.expert, "sm")} ${tx(r.why)}</div>` : ""}</div>`;
+  }).join("")}</div>`;
+}
+function traps(ids) {
+  return [...new Set(ids.filter(Boolean))].map(id => {
+    const m = C.misconceptions[id]; if (!m) return "";
+    return `<div class="trap"><span class="tag">${L("TRAP!", "TUZAK!")}</span><div><b>${tx(m.title)}</b>${para(m.text)}</div></div>`;
+  }).join("");
+}
+function placeLabel(x) {
+  if (!x || !x.pa) return "—";
+  if (x.pa === "none") return `<b>${L("Not valid evidence", "Geçerli kanıt değil")}</b>`;
+  const p = paById(x.pa), g = goalById(x.goal);
+  return `<b>${esc(p ? p.name : x.pa)}</b>${g ? " › " + tx(g.goal.name) : ""}`;
+}
+function feedbackUI(t, g) {
+  let lines = "";
+  if (t.type === "sort") {
+    lines = t.items.map((it, i) => `<li><span class="mk ${g.items[i].ok ? "y" : "n"}">${g.items[i].ok ? "✓" : "✗"}</span>
+        <b>${esc(it.evidence)}</b> → ${placeLabel(it.expert)}${para(it.why)}<div class="basis">${L("Basis", "Dayanak")}: ${tx(it.basis)}</div></li>`).join("") +
+      `<li><span class="mk ${g.rating.ok ? "y" : "n"}">${g.rating.ok ? "✓" : "✗"}</span><b>${L("Goal rating", "Hedef puanı")}:</b> ${L("you", "sen")} ${stampHTML(g.rating.answer, "sm")} · ${L("expert", "uzman")} ${stampHTML(t.rate.expert, "sm")}${para(t.rate.why)}<div class="basis">${L("Basis", "Dayanak")}: ${tx(t.rate.basis)}</div></li>`;
+  }
+  const ratio = g.max ? g.points / g.max : 0;
+  return `<div class="fb" id="fb">${talk("mentor", `<div class="spread" style="margin:0"><b style="font-size:17px">${ratio === 1 ? L("Excellent work!", "Harika iş!") : ratio >= .5 ? L("Good, but look closer.", "İyi, ama daha dikkatli bak.") : L("Let's go through it together.", "Gel birlikte üzerinden geçelim.")}</b>${starRow(Math.round(3 * ratio), true)}</div>
+      ${lines ? `<ul class="lines">${lines}</ul>` : ""}${para(t.why)}${t.basis ? `<div class="basis">${L("Basis", "Dayanak")}: ${tx(t.basis)}</div>` : ""}`)}
+    ${traps(g.mis)}</div>`;
+}
+function vTask(idx) {
+  const t = C.tasks[idx], g = S.graded[t.id], d = draftOf(t), r = roomOf(t);
+  const body = t.type === "sort" ? sortUI(t, d, g) : t.type === "choice" ? choiceUI(t, d, g) : tableUI(t, d, g);
+  const evs = t.type !== "sort" && t.evidence && t.evidence.length ? `<div class="trayWrap"><h3>${L("Evidence", "Kanıt")}</h3><div class="tray">${t.evidence.map(id => cardHTML(evById(id), 0, { static: true })).join("")}</div></div>` : "";
+  const last = idx === C.tasks.length - 1;
+  const submitLabel = t.type === "sort" ? L("Send to the lead assessor", "Baş değerlendiriciye gönder") : t.type === "table" ? L("Submit ratings", "Puanları gönder") : L("Lock in my decision", "Kararımı kilitle");
+  return `<section class="panel">
+    <div class="scene"><div><span class="roomtag">${esc(r.label)} · ${L(`Mission ${idx + 1} of ${C.tasks.length}`, `Görev ${idx + 1} / ${C.tasks.length}`)}</span><h2>${tx(t.title)}</h2></div><span class="chip">${tx(t.unit)}</span></div>
+    ${talk(t.speaker || "mentor", para(t.situation))}
+    ${evs}${body}
+    ${g ? feedbackUI(t, g) : ""}
+    <div class="spread"><button class="btn" data-act="back">← ${L("Map", "Harita")}</button>
+      ${g ? `<button class="btn go" data-act="next">${last ? L("To the report", "Rapora") : L("Back to the map", "Haritaya dön")} →</button>`
+          : `<span class="warn" id="msg">${esc(MSG)}</span><button class="btn go" data-act="submit" id="submitBtn">${submitLabel} →</button>`}</div>
+  </section>`;
+}
+
+/* ---------- report & finish ---------- */
+function vReport() {
+  const tt = totals(), mis = [...new Set(Object.values(S.graded).flatMap(g => g.mis))];
+  return `<section class="panel"><div class="kicker">${L("Assessment dossier", "Değerlendirme dosyası")}</div><h2 class="ttl">${L("Your path and the expert path", "Senin yolun ve uzmanın yolu")}</h2>
+    <div class="metrics"><div class="metric"><span>${L("Stars", "Yıldız")}</span><b style="color:#b8862a">${totalStars()} / ${C.tasks.length * 3} ★</b></div>
+      <div class="metric"><span>${L("Points", "Puan")}</span><b>${tt.p} / ${tt.m}</b></div><div class="metric"><span>${L("Traps you fell into", "Düştüğün tuzaklar")}</span><b>${mis.length}</b></div></div>
+    <div class="dossier">${C.tasks.map(t => { const g = S.graded[t.id]; return `<div class="dcard"><div class="top"><div><span class="roomtag small">${esc(roomOf(t).label)}</span><h4>${tx(t.title)}</h4><span class="small muted">${tx(t.unit)} · ${(t.outcomes || []).join(", ")}</span></div>${starRow(starsOf(t.id))}</div>
+      ${g ? grade(t, S.answers[t.id]).details.map(x => `<div class="dline"><span>${x.ok ? "✅" : "❌"} ${x.label}</span><span class="small">${L("you", "sen")} ${x.yours} · ${L("expert", "uzman")} ${x.expert}</span></div>`).join("") : `<p class="muted small">${L("Not done", "Yapılmadı")}</p>`}</div>`; }).join("")}</div>
+    ${mis.length ? `<h3 style="margin-top:18px">${L("Traps you fell into", "Düştüğün tuzaklar")}</h3>${traps(mis)}` : ""}
+    <h3 style="margin-top:18px">${L("What this game teaches", "Bu oyun ne öğretiyor")}</h3><ul>${C.outcomes.map(o => `<li><b>${esc(o.id)}</b> ${tx(o.text)}</li>`).join("")}</ul>
+    <div class="spread"><button class="btn" data-act="back">← ${L("Back", "Geri")}</button><button class="btn go" data-act="next">${hasTest ? L("Final check", "Son test") : L("Finish", "Bitir")} →</button></div></section>`;
+}
+function vFinish() {
+  const tt = totals(), n = C.test.length, pct = tt.m ? tt.p / tt.m : 0;
+  const mins = S.startedAt ? Math.max(1, Math.round(((S.finishedAt || Date.now()) - S.startedAt) / 60000)) : 0;
+  const mis = [...new Set(Object.values(S.graded).flatMap(g => g.mis))];
+  const code = `CO5-G13 | pre ${S.pre ? S.pre.score : "-"}/${n} | post ${S.post ? S.post.score : "-"}/${n} | tasks ${tt.p}/${tt.m} | ${mins} min | misconceptions: ${mis.join(",") || "none"}`;
+  return `<section class="panel cert">
+    <svg viewBox="0 0 120 120" width="110" height="110" aria-hidden="true"><path d="M38 96l-8 22 14-6 8 12 6-26M82 96l8 22-14-6-8 12-6-26" fill="#d64541"/><circle cx="60" cy="56" r="50" fill="#f4b73e" stroke="#b8862a" stroke-width="6"/><circle cx="60" cy="56" r="37" fill="none" stroke="#fffaf0" stroke-width="3" stroke-dasharray="4 5"/><text x="60" y="66" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="28" fill="#3a2600">TMMi</text></svg>
+    <div class="kicker">${L("Certificate of completion", "Tamamlama sertifikası")}</div>
+    <h1>${L("Assessment complete", "Değerlendirme tamamlandı")}</h1>
+    <div class="rank">${rankOf(pct)}</div>
+    ${starRow(Math.round(pct * 3), true)}
+    <div class="metrics">
+      ${hasTest ? `<div class="metric"><span>${L("Starting check", "Ön test")}</span><b>${S.pre ? S.pre.score : "-"} / ${n}</b></div><div class="metric"><span>${L("Final check", "Son test")}</span><b>${S.post ? S.post.score : "-"} / ${n}</b></div>` : ""}
+      <div class="metric"><span>${L("Stars", "Yıldız")}</span><b>${totalStars()} / ${C.tasks.length * 3}</b></div><div class="metric"><span>${L("Time", "Süre")}</span><b>${mins} ${L("min", "dk")}</b></div></div>
+    <h3>${L("Pilot result code", "Pilot sonuç kodu")}</h3><p class="small muted">${L("Taking part in a pilot? Copy this line and send it to the team. It contains no name.", "Pilota mı katılıyorsun? Bu satırı kopyalayıp ekibe gönder. İçinde isim yok.")}</p>
+    <div class="code" id="code">${esc(code)}</div>
+    <div class="spread"><button class="btn" data-act="restart">${L("Play again", "Yeniden oyna")}</button><button class="btn go" data-act="copy">${L("Copy result", "Sonucu kopyala")}</button></div>
+  </section>`;
+}
+
+/* ---------- grading ---------- */
+function grade(t, a) {
+  const details = [];
+  if (t.type === "sort") {
+    const items = t.items.map((it, i) => {
+      const x = a.items[i];
+      const ok = it.expert.pa === "none" ? x.pa === "none" : (x.pa === it.expert.pa && x.goal === it.expert.goal);
+      details.push({ label: `${esc(it.evidence)} ${L("placement", "yerleşimi")}`, yours: placeLabel(x), expert: placeLabel(it.expert), ok });
+      return { ok, answer: x, mis: ok ? null : (it.misconceptionIfWrong || null) };
+    });
+    const rOk = a.rating === t.rate.expert;
+    details.push({ label: L("Goal rating", "Hedef puanı"), yours: stampHTML(a.rating, "sm"), expert: stampHTML(t.rate.expert, "sm"), ok: rOk });
+    const rMis = rOk ? null : ((t.rate.misconceptionIf || {})[a.rating] || null);
+    return { points: items.filter(x => x.ok).length + (rOk ? 1 : 0), max: items.length + 1, items, rating: { ok: rOk, answer: a.rating }, mis: [...items.map(x => x.mis), rMis].filter(Boolean), details };
+  }
+  if (t.type === "choice") {
+    const correct = t.options.filter(o => o.correct).map(o => o.id);
+    const hits = a.chosen.filter(id => correct.includes(id)).length;
+    const name = ids => ids.map(id => LET[t.options.findIndex(o => o.id === id)]).join(", ");
+    details.push({ label: L("Decision", "Karar"), yours: name(a.chosen), expert: name(correct), ok: hits === correct.length && a.chosen.length === correct.length });
+    return { points: hits, max: correct.length, mis: a.chosen.map(id => (t.options.find(o => o.id === id) || {}).misconception).filter(Boolean), details };
+  }
+  const rows = t.rows.map((r, i) => {
+    const ok = a.rows[i] === r.expert;
+    details.push({ label: tx(r.label), yours: stampHTML(a.rows[i], "sm"), expert: stampHTML(r.expert, "sm"), ok });
+    return { ok, mis: ok ? null : ((r.misconceptionIf || {})[a.rows[i]] || null) };
+  });
+  return { points: rows.filter(r => r.ok).length, max: rows.length, rows, mis: rows.map(r => r.mis).filter(Boolean), details };
+}
+function complete(t, d) {
+  if (t.type === "sort") return d.rating && d.items.every(Boolean);
+  if (t.type === "choice") return d.chosen.length === (t.select || 1);
+  return d.rows.every(Boolean);
+}
+
+/* ---------- render ---------- */
+function render(keepScroll) {
+  const f = FLOW[S.step];
+  const html = f.k === "welcome" ? vWelcome() : f.k === "test" ? vTest(f.which) : f.k === "brief" ? vBrief() : f.k === "wall" ? vWall()
+    : f.k === "map" ? vMap() : f.k === "task" ? vTask(f.idx) : f.k === "report" ? vReport() : vFinish();
+  $("#app").innerHTML = html;
+  const nx = nextTaskIdx(), inMission = f.k === "task" || f.k === "map";
+  $("#track").innerHTML = C.tasks.map((t, i) => `<i class="${S.graded[t.id] ? "done" : i === nx && inMission ? "now" : ""}" title="${esc(plain(t.title))}"></i>`).join("");
+  $("#starsTot").textContent = `★ ${totalStars()} / ${C.tasks.length * 3}`;
+  JUST = null;
+  if (f.k === "map") {
+    const g = document.getElementById("avatarG"), to = g && g.dataset.to;
+    if (to) {
+      requestAnimationFrame(() => requestAnimationFrame(() => { const [x, y] = avatarPos(to); g.style.transform = `translate(${x}px,${y}px)`; }));
+      S.lastRoom = to; save();
+    }
+  }
+  if (f.k === "finish") confetti();
+  if (!keepScroll) { window.scrollTo(0, 0); $("#app").focus({ preventScroll: true }); }
+}
+function go(step, keepScroll) { S.step = Math.max(0, Math.min(FLOW.length - 1, step)); SEL = null; MSG = ""; save(); render(keepScroll); }
+function openDlg(title, html) { $("#dlgTitle").textContent = title; $("#dlgBody").innerHTML = html; $("#dlg").showModal(); }
+const curTask = () => { const f = FLOW[S.step]; return f.k === "task" ? C.tasks[f.idx] : null; };
+
+function place(i, slot) {
+  const t = curTask(); if (!t || S.graded[t.id]) return;
+  const [pa, goal] = slot.split("|");
+  draftOf(t).items[i] = { pa, goal: goal || "" };
+  SEL = null; MSG = ""; save(); render(true);
+}
+function submit() {
+  const t = curTask(); if (!t) return;
+  const d = draftOf(t);
+  if (!complete(t, d)) {
+    MSG = t.type === "sort" ? L("Pin every document and stamp the goal first.", "Önce her belgeyi iğnele ve hedefi damgala.") : t.type === "table" ? L("Stamp every row first.", "Önce her satırı damgala.") : L(`Choose ${t.select || 1} option${(t.select || 1) > 1 ? "s" : ""} first.`, `Önce ${t.select || 1} seçenek seç.`);
+    render(true); const b = $("#submitBtn"); if (b) b.classList.add("shake"); return;
+  }
+  S.answers[t.id] = JSON.parse(JSON.stringify(d));
+  S.graded[t.id] = grade(t, S.answers[t.id]);
+  S.lastRoom = roomOf(t).id;
+  save(); render(true);
+  const fb = $("#fb"); if (fb) fb.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+}
+function finishTest(which) { const R = S[which]; R.done = true; R.score = R.answers.filter((x, i) => x === C.test[i].answer).length; if (which === "post") S.finishedAt = Date.now(); }
+
+/* ---------- events ---------- */
+let drag = null, dragJustEnded = false;
+document.addEventListener("click", e => {
+  if (dragJustEnded) { dragJustEnded = false; return; }
+  const a = e.target.closest("[data-act]");
+  if (a) {
+    const act = a.dataset.act, f = FLOW[S.step];
+    if (act === "start") { if (!S.startedAt) S.startedAt = Date.now(); go(S.step + 1); }
+    else if (act === "next") go(S.step + 1);
+    else if (act === "back") go(f.k === "task" ? S.step - 1 : f.k === "map" ? stepOf("wall") : S.step - 1);
+    else if (act === "enter") go(stepOf("task", C.tasks[nextTaskIdx()].id));
+    else if (act === "to-report") go(stepOf("report"));
+    else if (act === "submit") submit();
+    else if (act === "qnext") { const R = S[f.which]; R.reveal = false; if (R.answers.length >= C.test.length) finishTest(f.which); save(); render(); }
+    else if (act === "restart") openDlg(L("Start again?", "Baştan başlansın mı?"), `<p>${L("All your answers, stars and scores will be cleared.", "Tüm cevapların, yıldızların ve puanların silinecek.")}</p><div class="spread"><button class="btn" data-act="close-dlg">${L("Cancel", "Vazgeç")}</button><button class="btn go" data-act="restart-yes">${L("Start again", "Baştan başla")}</button></div>`);
+    else if (act === "lang") { try { localStorage.setItem(LANGKEY, TR ? "en" : "tr"); } catch (err) {} const u = new URL(location.href); u.searchParams.delete("lang"); location.replace(u.href); }
+    else if (act === "restart-yes") { $("#dlg").close(); S = fresh(); save(); go(0); }
+    else if (act === "close-dlg") $("#dlg").close();
+    else if (act === "open-case") { const c = C.case; openDlg(L("Case file", "Vaka dosyası"), `<h2 style="margin-top:12px">${tx(c.company)}</h2><p><b>${tx(c.tagline)}</b></p>${para(c.profile)}<div class="facts">${c.facts.map(([k, v]) => `<div class="fact" style="background:#f4ecd8"><span>${tx(k)}</span>${tx(v)}</div>`).join("")}</div><h3>${L("Why an assessment now?", "Neden şimdi bir değerlendirme?")}</h3>${para(c.request)}<div class="trayWrap"><h3>${L("All evidence documents", "Tüm kanıt belgeleri")}</h3><div class="tray">${C.evidence.map(ev => cardHTML(ev, 0, { static: true })).join("")}</div></div>`); }
+    else if (act === "open-ref") openDlg(L("Reference", "Referans"), wallIntro());
+    else if (act === "copy") {
+      const txt = $("#code").textContent;
+      const manual = () => { const r = document.createRange(); r.selectNodeContents($("#code")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); a.textContent = L("Selected: press Ctrl+C", "Seçildi: Ctrl+C'ye bas"); };
+      try { navigator.clipboard.writeText(txt).then(() => { a.textContent = L("Copied ✓", "Kopyalandı ✓"); }, manual); } catch (err) { manual(); }
+    }
+    return;
+  }
+  const room = e.target.closest(".room");
+  if (room) {
+    const st = roomStatus()[room.dataset.room];
+    if (st === "current") go(stepOf("task", C.tasks[nextTaskIdx()].id));
+    else if (st === "done") { const t = C.tasks.find(x => roomOf(x).id === room.dataset.room); go(stepOf("task", t.id)); }
+    return;
+  }
+  const q = e.target.closest("[data-qopt]");
+  if (q) {
+    const f = FLOW[S.step]; if (f.k !== "test") return;
+    const R = S[f.which]; if (R.reveal || R.done) return;
+    R.answers.push(+q.dataset.qopt);
+    if (f.which === "post") R.reveal = true; else if (R.answers.length >= C.test.length) finishTest("pre");
+    save(); render(true); return;
+  }
+  const t = curTask(); if (!t || S.graded[t.id]) return;
+  const d = draftOf(t);
+  const card = e.target.closest("[data-card]");
+  if (card) { const i = +card.dataset.card; SEL = SEL === i ? null : i; render(true); return; }
+  const slot = e.target.closest("[data-slot]");
+  if (slot && SEL != null) { place(SEL, slot.dataset.slot); return; }
+  const un = e.target.closest("[data-unpin]");
+  if (un) { d.items[+un.dataset.unpin] = null; save(); render(true); return; }
+  const st = e.target.closest("[data-stamp]");
+  if (st) { d.rating = st.dataset.stamp; JUST = "rating"; MSG = ""; save(); render(true); return; }
+  const op = e.target.closest("[data-opt]");
+  if (op) {
+    const id = op.dataset.opt, max = t.select || 1;
+    if (max === 1) d.chosen = [id];
+    else if (d.chosen.includes(id)) d.chosen = d.chosen.filter(x => x !== id);
+    else { d.chosen.push(id); if (d.chosen.length > max) d.chosen.shift(); }
+    MSG = ""; save(); render(true); return;
+  }
+  const rw = e.target.closest("[data-row]");
+  if (rw) { d.rows[+rw.dataset.row] = rw.dataset.val; JUST = "row" + rw.dataset.row; MSG = ""; save(); render(true); }
+});
+document.addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches('[role="button"]:not(button)')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", { bubbles: true })); }
+  if (e.key === "Escape" && SEL != null) { SEL = null; render(true); }
+});
+
+/* drag & drop for mouse and pen; touch uses tap-to-select */
+document.addEventListener("pointerdown", e => {
+  const card = e.target.closest("[data-card]");
+  if (!card || e.pointerType === "touch" || e.button !== 0) return;
+  drag = { i: +card.dataset.card, x: e.clientX, y: e.clientY, moved: false, html: card.outerHTML, w: card.offsetWidth };
+});
+document.addEventListener("pointermove", e => {
+  if (!drag) return;
+  if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 7) return;
+  const gh = $("#ghost");
+  if (!drag.moved) { drag.moved = true; gh.innerHTML = drag.html; gh.firstElementChild.style.width = drag.w + "px"; gh.hidden = false; document.body.style.cursor = "grabbing"; SEL = null; }
+  gh.style.left = (e.clientX - 40) + "px"; gh.style.top = (e.clientY - 24) + "px";
+  document.querySelectorAll(".hot").forEach(x => x.classList.remove("hot"));
+  const over = document.elementFromPoint(e.clientX, e.clientY), s = over && over.closest("[data-slot]");
+  if (s) s.classList.add("hot");
+});
+document.addEventListener("pointerup", e => {
+  if (!drag) return;
+  const d = drag; drag = null; document.body.style.cursor = "";
+  if (!d.moved) return;
+  dragJustEnded = true; setTimeout(() => { dragJustEnded = false; }, 0);
+  $("#ghost").hidden = true;
+  const over = document.elementFromPoint(e.clientX, e.clientY), s = over && over.closest("[data-slot]");
+  if (s) place(d.i, s.dataset.slot); else render(true);
+});
+
+/* confetti */
+function confetti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv = $("#confetti"), ctx = cv.getContext("2d"); cv.hidden = false;
+  cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ["#f4b73e", "#0f7c7a", "#d64541", "#2367a6", "#1d8048", "#fffaf0"];
+  const P = Array.from({ length: 160 }, () => ({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * .5, vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 3, r: 4 + Math.random() * 5, a: Math.random() * 6, c: cols[Math.floor(Math.random() * cols.length)] }));
+  let n = 0;
+  (function tick() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    P.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .04; p.a += .1; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c; ctx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); ctx.restore(); });
+    if (++n < 220) requestAnimationFrame(tick); else { ctx.clearRect(0, 0, cv.width, cv.height); cv.hidden = true; }
+  })();
+}
+
+/* hook used by the documentation build to take screenshots */
+window.GAME = {
+  stepOf,
+  answerFor(t, wrong) {
+    if (t.type === "sort") {
+      const items = t.items.map((it, i) => {
+        if (wrong && i === 0) { const alt = wallOf(t).flatMap(p => p.goals.map(gl => ({ pa: p.id, goal: gl.id }))).find(x => x.goal !== it.expert.goal); return alt || { pa: "none", goal: "" }; }
+        return { pa: it.expert.pa, goal: it.expert.goal || "" };
+      });
+      const trap = Object.keys(t.rate.misconceptionIf || {})[0];
+      return { items, rating: wrong ? (trap || ["N", "P", "L", "F"].find(x => x !== t.rate.expert)) : t.rate.expert };
+    }
+    if (t.type === "choice") {
+      const ok = t.options.filter(o => o.correct).map(o => o.id), bad = t.options.filter(o => !o.correct);
+      const pick = wrong && bad.length ? [(bad.find(o => o.misconception) || bad[0]).id, ...ok] : ok;
+      return { chosen: pick.slice(0, t.select || 1) };
+    }
+    return { rows: t.rows.map((r, i) => wrong && i === 0 ? t.choices.find(c => c !== r.expert) : r.expert) };
+  },
+  until(step) {
+    S = fresh(); S.startedAt = Date.now() - 34 * 60000;
+    if (hasTest && step > stepOf("test", "pre")) { S.pre = { answers: C.test.map((q, i) => i % 3 === 0 ? q.answer : (q.answer + 1) % q.options.length), done: true, reveal: false, score: 0 }; S.pre.score = S.pre.answers.filter((x, i) => x === C.test[i].answer).length; }
+    C.tasks.forEach((t, i) => { if (step > stepOf("task", t.id)) { S.answers[t.id] = this.answerFor(t, i % 2 === 1); S.graded[t.id] = grade(t, S.answers[t.id]); S.lastRoom = roomOf(t).id; } });
+    if (hasTest && step > stepOf("test", "post")) { S.post = { answers: C.test.map((q, i) => i % 4 === 3 ? (q.answer + 1) % q.options.length : q.answer), done: true, reveal: false, score: 0 }; S.post.score = S.post.answers.filter((x, i) => x === C.test[i].answer).length; S.finishedAt = Date.now(); }
+    S.step = step; save(); render();
+  },
+  draft(n) { const t = curTask(); const a = this.answerFor(t, false); S.draft[t.id] = t.type === "sort" ? { items: a.items.map((x, i) => i < n ? x : null), rating: null } : a; save(); render(); },
+  submit(wrong) { const t = curTask(); S.draft[t.id] = this.answerFor(t, wrong); save(); submit(); window.scrollTo(0, 0); },
+  select(i) { SEL = i; render(true); },
+  quiz(k) { const f = FLOW[S.step]; S[f.which] = { answers: C.test.slice(0, k).map(q => q.answer), done: false, reveal: false, score: 0 }; save(); render(); }
+};
+
+/* static labels in the page frame */
+document.documentElement.lang = LANG;
+$("[data-act=open-case] span").textContent = L("Case file", "Vaka dosyası");
+$("[data-act=open-ref] span").textContent = L("Reference", "Referans");
+$("#langBtn span").textContent = L("Türkçe", "English");
+$("#langBtn").title = L("Türkçe'ye geç", "Switch to English");
+$("header [data-act=restart] span").textContent = L("Restart", "Baştan");
+$("#dlgClose").textContent = L("Close", "Kapat");
+$("#track").setAttribute("aria-label", L("Mission progress", "Görev ilerlemesi"));
+
+render();
+}
+</script>
+</body>
+</html>
