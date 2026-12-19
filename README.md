@@ -1,9 +1,9 @@
 # Assessor's Desk · TMMi Level 3 evidence-sorting game
 
 A browser game for learning **TMMi Level 3** and the **TAMAR** assessment method.
-The learner joins an assessment team at *Kestrel Pay*, a fictional fintech. They sort evidence documents onto
-the Level 3 goals, stamp goals N/P/L/F, roll the ratings up with the TAMAR rules, decide the maturity
-level and recommend improvements.
+The learner joins an assessment team at *Kestrel Pay*, a fictional fintech. It is a 2D pixel-art game: they walk
+through the company's building, collect evidence in each room, pin it on the Level 3 goals on the wall, stamp goals
+N/P/L/F, rate the process areas on a maturity tower, decide the maturity level and recommend improvements.
 
 SENG 440 · TMMi Learning Materials · co-group CO5 · team G13
 
@@ -18,7 +18,7 @@ SENG 440 · TMMi Learning Materials · co-group CO5 · team G13
 | Content | K4 Test Organization, Test Training Program, Test Process and Integration · K5 Peer Reviews, Non-Functional Testing · K6 TAMAR planning, rating, maturity level decision |
 | Structure | Pre-test (8 questions) → case briefing → 8 missions → dossier → post-test → certificate |
 | Sources | TMMi Framework v2.0 (June 2026), TAMAR R1.3. Page references are shown in the game |
-| Languages | English and Turkish: **Türkçe / English** button in the top bar, or add `?lang=tr` to the link. TMMi process area, goal and practice names stay in English in both |
+| Languages | English and Turkish: **TR / EN** button in the top bar, or add `?lang=tr` to the link. TMMi process area, goal and practice names stay in English in both |
 
 ## Run it
 
@@ -26,13 +26,15 @@ SENG 440 · TMMi Learning Materials · co-group CO5 · team G13
 - **Locally:** download the repository and double-click `index.html`. You don't need a server or an install.
   Without internet the game uses a system font instead of the web fonts.
 
-Progress is saved in the browser (`localStorage`). **Restart** in the top bar clears it.
+**Controls:** WASD or arrow keys to walk, **E** to interact, **R** to read what you carry, or click/tap where you want to go.
+
+Progress is saved in the browser (`localStorage`). **Start again** in the help menu (**?**) or **New game** on the title screen clears it.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `index.html` | The game engine: screens, building map, drag-and-drop evidence wall, scoring, feedback, tests, certificate |
+| `index.html` | The game engine: pixel-art rooms and characters drawn in code, walking and click-to-walk, evidence wall, scoring, feedback, tests, certificate |
 | `content.js` | **All learning content**: case, characters, 18 evidence items, expert answers with TMMi/TAMAR basis, 7 misconceptions, learning outcomes, pre-/post-test, pilot data |
 | `content.tr.js` | Turkish texts for `content.js`, keyed by path (for example `tasks.1.items.0.why`). Answers and ids always come from `content.js` |
 
