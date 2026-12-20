@@ -52,8 +52,3 @@ each section explain the fields.
 
 At the end, the certificate shows a line like `CO5-G13 | pre 3/8 | post 7/8 | tasks 30/31 | 34 min | misconceptions: M1`.
 Pilot participants copy it and send it to the team. It contains no names.
-
-## AI use
-
-The game code and a first draft of the content were produced with an AI assistant (Claude, Anthropic) and reviewed by
-the team. See the declarations file of the submission for details.
